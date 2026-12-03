@@ -1,0 +1,100 @@
+{
+  "app": "JollyRx_Internal_Vault",
+  "forms": [
+    {
+      "name": "Plant_Vault",
+      "access": "Admin only",
+      "fields": [
+        {
+          "label": "Real Plant Name",
+          "link_name": "Real_Plant_Name",
+          "type": "single_line"
+        },
+        {
+          "label": "Factory Address",
+          "link_name": "Factory_Address",
+          "type": "multi_line"
+        },
+        {
+          "label": "License No.",
+          "link_name": "License_No",
+          "type": "single_line"
+        },
+        {
+          "label": "Masked Node ID",
+          "link_name": "Node_ID",
+          "type": "single_line",
+          "unique": true
+        },
+        {
+          "label": "Molecule",
+          "link_name": "Molecule",
+          "type": "single_line"
+        },
+        {
+          "label": "Dosage Form",
+          "link_name": "Dosage_Form",
+          "type": "dropdown"
+        },
+        {
+          "label": "Certification",
+          "link_name": "Certification",
+          "type": "dropdown"
+        },
+        {
+          "label": "MOQ",
+          "link_name": "MOQ",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "name": "RFQ_Inquiries",
+      "access": "Admin only",
+      "fields": [
+        {
+          "label": "Buyer Name",
+          "link_name": "Buyer_Name",
+          "type": "single_line"
+        },
+        {
+          "label": "Email",
+          "link_name": "Buyer_Email",
+          "type": "email"
+        },
+        {
+          "label": "Target Quantity",
+          "link_name": "Target_Quantity",
+          "type": "number"
+        },
+        {
+          "label": "Masked Node ID",
+          "link_name": "Node_ID",
+          "type": "single_line"
+        },
+        {
+          "label": "Molecule",
+          "link_name": "Molecule",
+          "type": "single_line"
+        },
+        {
+          "label": "Status",
+          "link_name": "RFQ_Status",
+          "type": "dropdown",
+          "choices": [
+            "New",
+            "Contacted",
+            "Closed"
+          ]
+        }
+      ]
+    }
+  ],
+  "public_catalogue_fields": [
+    "Node_ID",
+    "Molecule",
+    "Dosage_Form",
+    "Certification",
+    "MOQ"
+  ]
+}

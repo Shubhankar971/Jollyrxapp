@@ -1,0 +1,22 @@
+/* Verify selectors against your chosen Zoho Commerce theme. Disable checkout/cart
+   in Commerce settings too; CSS alone is not a security control. */
+.product-price, .price, .product-detail-price, .add-to-cart,
+button[name="add"], .buy-now, .cart-button, .commerce-cart {
+  display: none !important;
+}
+.jrx-catalogue { color:#edf5ff; background:#101a2e; padding:48px 24px; }
+.jrx-heading { max-width:900px; margin:0 auto 28px; text-align:center; }
+.jrx-eyebrow { color:#55c8ff; letter-spacing:.16em; font-size:12px; font-weight:700; }
+.jrx-heading h2 { font-size:clamp(28px,4vw,44px); margin:10px 0; }
+.jrx-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; max-width:1100px; margin:auto; }
+.jrx-card { border:1px solid #3d8fc4; border-radius:16px; padding:24px; background:#17243a; }
+.jrx-node { color:#ed6bea; font-weight:800; letter-spacing:.08em; }
+.jrx-card h3 { font-size:23px; margin:12px 0; }
+.jrx-card p { color:#c6d5e8; }
+.jrx-open-rfq,.jrx-submit { background:#087bc4; color:white; border:0; border-radius:8px; padding:12px 18px; font-weight:700; cursor:pointer; }
+.jrx-dialog { border:1px solid #55c8ff; border-radius:16px; width:min(92vw,460px); background:#101a2e; color:#edf5ff; padding:26px; }
+.jrx-dialog::backdrop { background:#030817cc; }
+.jrx-form { display:grid; gap:14px; }
+.jrx-form label { display:grid; gap:6px; color:#c6d5e8; }
+.jrx-form input { background:#17243a; border:1px solid #506783; color:white; padding:12px; border-radius:8px; }
+.jrx-close { justify-self:end; background:transparent; color:white; border:0; font-size:26px; cursor:pointer; }

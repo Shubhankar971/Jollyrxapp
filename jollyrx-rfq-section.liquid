@@ -1,0 +1,80 @@
+{% comment %}
+JollyRx RFQ section starter. Add as a custom section in the Zoho Commerce theme editor
+if supported by your selected theme. Replace endpoint below with your deployed proxy.
+Never include private plant data in Liquid variables or public product metadata.
+{% endcomment %}
+<section class="jrx-catalogue" data-rfq-endpoint="https://YOUR-DOMAIN.example/api/rfq">
+  <header class="jrx-heading">
+    <p class="jrx-eyebrow">JOLLYRX · B2B PHARMA SOURCING</p>
+    <h2>Verified manufacturing capabilities. Confidential partner identities.</h2>
+    <p>Request a quote against a masked manufacturing node.</p>
+  </header>
+  <div class="jrx-grid">
+    <article class="jrx-card" data-node="NODE-MH-01" data-molecule="Paracetamol">
+      <span class="jrx-node">NODE-MH-01</span><h3>Paracetamol</h3>
+      <p>Dosage form: Tablets</p><p>Certification: WHO-GMP / Schedule M</p><p>MOQ: 50,000 units</p>
+      <button type="button" class="jrx-open-rfq">Request Quote</button>
+    </article>
+    <article class="jrx-card" data-node="NODE-TS-02" data-molecule="Metformin">
+      <span class="jrx-node">NODE-TS-02</span><h3>Metformin</h3>
+      <p>Dosage form: Tablets</p><p>Certification: WHO-GMP / Schedule M</p><p>MOQ: 30,000 units</p>
+      <button type="button" class="jrx-open-rfq">Request Quote</button>
+    </article>
+    <article class="jrx-card" data-node="NODE-GJ-03" data-molecule="Amoxicillin">
+      <span class="jrx-node">NODE-GJ-03</span><h3>Amoxicillin</h3>
+      <p>Dosage form: Oral Suspension</p><p>Certification: WHO-GMP / Schedule M</p><p>MOQ: 20,000 units</p>
+      <button type="button" class="jrx-open-rfq">Request Quote</button>
+    </article>
+  </div>
+  <dialog class="jrx-dialog" aria-labelledby="jrx-rfq-title">
+    <form class="jrx-form">
+      <button type="button" class="jrx-close" aria-label="Close">×</button>
+      <p class="jrx-eyebrow">CONFIDENTIAL BUYER REQUEST</p><h3 id="jrx-rfq-title">Request a quote</h3>
+      <p class="jrx-selected-node"></p>
+      <label>Buyer Name<input name="buyerName" required maxlength="100" autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+      <label>Target Quantity<input name="targetQuantity" type="number" min="1" step="1" required></label>
+      <button type="submit" class="jrx-submit">Submit RFQ</button>
+      <p class="jrx-message" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+</section>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling;
+  if (!root || !root.classList.contains('jrx-catalogue')) return;
+  const dialog = root.querySelector('.jrx-dialog');
+  const form = root.querySelector('.jrx-form');
+  let selected = null;
+  root.querySelectorAll('.jrx-open-rfq').forEach(btn => btn.addEventListener('click', () => {
+    selected = btn.closest('.jrx-card');
+    root.querySelector('.jrx-selected-node').textContent = selected.dataset.node;
+    root.querySelector('.jrx-message').textContent = '';
+    dialog.showModal();
+  }));
+  root.querySelector('.jrx-close').addEventListener('click', () => dialog.close());
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!selected) return;
+    const submit = root.querySelector('.jrx-submit');
+    submit.disabled = true;
+    const payload = {
+      buyerName: form.elements.buyerName.value.trim(),
+      email: form.elements.email.value.trim(),
+      targetQuantity: Number(form.elements.targetQuantity.value),
+      nodeId: selected.dataset.node
+    };
+    try {
+      const response = await fetch(root.dataset.rfqEndpoint, {
+        method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload)
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Unable to submit RFQ');
+      root.querySelector('.jrx-message').textContent = 'RFQ submitted successfully.';
+      form.reset();
+    } catch (error) {
+      root.querySelector('.jrx-message').textContent = error.message + ' — check the RFQ endpoint configuration.';
+    } finally { submit.disabled = false; }
+  });
+})();
+</script>

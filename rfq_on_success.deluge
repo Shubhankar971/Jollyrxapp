@@ -1,0 +1,7 @@
+// OPTIONAL: use this only if you create a Creator-hosted RFQ form.
+// Form link name: RFQ_Inquiries
+// Field link names: Buyer_Name, Buyer_Email, Target_Quantity, Node_ID, Molecule, RFQ_Status
+// Add this in the RFQ form's On Success workflow if you want to set a default status.
+
+input.RFQ_Status = "New";
+info "RFQ recorded for " + input.Node_ID;
